@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-kit="telhado">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de Telhado: Quantidade de Telhas, Inclinação e Cumeeira | Telhado Claro</title>
+  <meta name="description" content="Calcule quantas telhas vai precisar (cerâmica, concreto, fibrocimento ou sanduíche), área inclinada com beiral, altura da cumeeira e caimento em % e graus.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ferramentasonline.site/telhado/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/telhado/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <link rel="stylesheet" href="/telhado/app.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
+  <script src="/telhado/visual.js?v=2.0.0" defer></script>
+  <script src="/telhado/app.js?v=2.0.0" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Telhado Claro",
+    "url": "https://ferramentasonline.site/telhado/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "description": "Calculadora gratuita de telhado: quantidade de telhas por m², área inclinada com beiral, altura da cumeeira, caibro e inclinação em % e graus.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/telhado/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13l9-8 9 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12v8h12v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span>Telhado Claro</span></a>
+  <nav aria-label="Navegação">
+    <a href="#guias">Guias</a>
+    <a href="https://ferramentasonline.site/">Todas as ferramentas</a>
+  </nav>
+</div></header>
+
+<main id="conteudo" class="wrap">
+  <section class="intro">
+    <h1>Telhado Claro</h1>
+    <p class="lead">Calcule a quantidade de telhas, a área inclinada com beiral, a altura da cumeeira e o caimento certo para 1 ou 2 águas.</p>
+  </section>
+
+  <section class="bench" aria-label="Calculadora de Telhado">
+    <div class="bench-mode">
+      <ct-segmented id="modo-seg" label="Modo de cálculo" value="telhas">
+        <option value="telhas">Telhas e área do telhado</option>
+        <option value="inclinacao">Inclinação e cumeeira</option>
+      </ct-segmented>
+    </div>
+
+    <div class="bench-grid">
+      <div class="form">
+        <div id="panel-telhas" class="form-panel">
+          <div class="row2">
+            <ct-field id="t-larg" type="text" inputmode="decimal" label="Largura / vão (m)" value="8" placeholder="Ex.: 8"></ct-field>
+            <ct-field id="t-comp" type="text" inputmode="decimal" label="Comprimento (m)" value="10" placeholder="Ex.: 10"></ct-field>
+          </div>
+          <div class="row2">
+            <ct-select id="t-aguas" label="Modelo do telhado" value="2">
+              <option value="2">2 águas (duas quedas)</option>
+              <option value="1">1 água (queda simples)</option>
+            </ct-select>
+            <ct-field id="t-inc" type="number" min="5" max="80" step="1" label="Inclinação (%)" value="30"></ct-field>
+          </div>
+          <div class="quick-row" aria-label="Atalhos de inclinação">
+            <button type="button" class="quick-btn" data-inc="10" data-target="t-inc">10% Metálica</button>
+            <button type="button" class="quick-btn" data-inc="18" data-target="t-inc">18% Fibro</button>
+            <button type="button" class="quick-btn" data-inc="30" data-target="t-inc">30% Cerâmica</button>
+            <button type="button" class="quick-btn" data-inc="35" data-target="t-inc">35% Colonial</button>
+          </div>
+          <ct-select id="t-tipo" label="Tipo de telha" value="romana">
+            <option value="romana">Cerâmica Romana / Portuguesa (16 telhas/m²)</option>
+            <option value="colonial">Cerâmica Colonial / Paulista (24 telhas/m²)</option>
+            <option value="americana">Cerâmica Americana (12 telhas/m²)</option>
+            <option value="concreto">Telha de Concreto (10,5 telhas/m²)</option>
+            <option value="fibro">Fibrocimento 6mm 2,44×1,10 m (2,20 m² útil/chapa)</option>
+            <option value="sanduiche">Metálica / Sanduíche (por m² útil)</option>
+          </ct-select>
+          <div class="row2">
+            <ct-field id="t-beiral" type="text" inputmode="decimal" label="Beiral por lado (m)" value="0,60"></ct-field>
+            <ct-field id="t-perda" type="number" min="0" max="30" step="1" label="Margem de quebra (%)" value="5"></ct-field>
+          </div>
+        </div>
+
+        <div id="panel-inclinacao" class="form-panel" hidden>
+          <ct-field id="i-larg" type="text" inputmode="decimal" label="Largura / vão entre paredes (m)" value="8"></ct-field>
+          <div class="row2">
+            <ct-select id="i-aguas" label="Modelo do telhado" value="2">
+              <option value="2">2 águas (cumeeira central)</option>
+              <option value="1">1 água (queda única)</option>
+            </ct-select>
+            <ct-field id="i-inc" type="number" min="5" max="80" step="1" label="Inclinação desejada (%)" value="30"></ct-field>
+          </div>
+          <div class="quick-row" aria-label="Atalhos de inclinação">
+            <button type="button" class="quick-btn" data-inc="10" data-target="i-inc">10%</button>
+            <button type="button" class="quick-btn" data-inc="18" data-target="i-inc">18%</button>
+            <button type="button" class="quick-btn" data-inc="30" data-target="i-inc">30%</button>
+            <button type="button" class="quick-btn" data-inc="35" data-target="i-inc">35%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="out" aria-live="polite">
+        <div class="big-res">
+          <span id="res-label" class="k-lbl">Quantidade estimada (Cerâmica Romana / Portuguesa)</span>
+          <strong id="res-valor" class="k-val">1.808 telhas</strong>
+          <span id="res-sub" class="k-sub">Área inclinada 107,58 m² · já inclui 5% de margem</span>
+        </div>
+
+        <div class="split-cards">
+          <div class="mini-card">
+            <span id="card-1-lbl">Altura da cumeeira</span>
+            <strong id="card-1-val">1,20 m</strong>
+            <small id="card-1-sub">120 cm (30% · 16,7°)</small>
+          </div>
+          <div class="mini-card">
+            <span id="card-2-lbl">Cumeeiras (3/m)</span>
+            <strong id="card-2-val">34 peças</strong>
+            <small id="card-2-sub">Comprimento 11,20 m</small>
+          </div>
+        </div>
+
+        <div class="fig-wrap">
+          <svg id="fig" class="fig" role="img" aria-label="Corte lateral do telhado mostrando vão, altura da cumeeira, inclinação e comprimento do caibro"></svg>
+        </div>
+
+        <dl class="kv">
+          <div><dt>Área real / base</dt><dd id="det-area">107,58 m² (fator ×1,044)</dd></div>
+          <div><dt>Comprimento da água</dt><dd id="det-caibro">4,80 m por água</dd></div>
+          <div><dt>Peso / referência</dt><dd id="det-peso">4.701 kg (~43,7 kg/m²)</dd></div>
+          <div><dt>Compatibilidade</dt><dd id="det-comp">Adequada (mín. recomendado 30%)</dd></div>
+        </dl>
+
+        <p id="res-note" class="note-box"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="guias" class="sec">
+    <h2>Guias práticos sobre telhados e telhas</h2>
+    <div class="guides">
+      <a class="gcard" href="/telhado/quantas-telhas-por-metro-quadrado/">
+        <h3>Quantas telhas vão por metro quadrado?</h3>
+        <p>Tabela pronta de consumo por m² para telha romana, portuguesa, colonial, americana, concreto e fibrocimento.</p>
+      </a>
+      <a class="gcard" href="/telhado/como-calcular-inclinacao-de-telhado/">
+        <h3>Como calcular inclinação de telhado (% e graus)</h3>
+        <p>Fórmula do caimento mínimo por tipo de telha e tabela de conversão de porcentagem para graus e fator de área.</p>
+      </a>
+      <a class="gcard" href="/telhado/como-calcular-altura-da-cumeeira/">
+        <h3>Como calcular a altura da cumeeira (pontalete)</h3>
+        <p>Passo a passo para telhados de 1 água e 2 águas com exemplos prontos para vãos de 4 m a 12 m.</p>
+      </a>
+      <a class="gcard" href="/telhado/telha-ceramica-fibrocimento-ou-sanduiche-qual-escolher/">
+        <h3>Telha cerâmica, fibrocimento ou sanduíche: qual escolher?</h3>
+        <p>Compare peso sobre a estrutura, conforto térmico, inclinação mínima e custo-benefício na obra.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom no-print"><div class="wrap">
+  <p><strong>Telhado Claro</strong> — cálculo 100% no seu navegador, sem cadastro e sem enviar dados. Confirme o dimensionamento estrutural com o carpinteiro ou engenheiro da obra.</p>
+  <p class="links">
+    <a href="https://ferramentasonline.site/">Hub Kit Claro</a>
+    <a href="https://ferramentasonline.site/metragem/">Metragem Clara</a>
+    <a href="https://ferramentasonline.site/tijolo/">Tijolo Claro</a>
+    <a href="https://ferramentasonline.site/concreto/">Concreto Claro</a>
+    <a href="https://ferramentasonline.site/escada/">Escada Clara</a>
+    <a href="https://ferramentasonline.site/solar/">Solar Claro</a>
+  </p>
+</div></footer>
+</body>
+</html>
